@@ -833,7 +833,7 @@ function AgentPromptBox({ prompt, commands }) {
     <div className="mb-6 bg-indigo-50 border border-indigo-300 rounded-xl p-4">
       <div className="flex items-center justify-between mb-2">
         <div className="text-xs font-bold text-indigo-700 uppercase tracking-wide">
-          &#129302; AI Agent Prompt &mdash; paste into Claude Code, Antigravity, Cursor, or Copilot
+          AI Agent Prompt &mdash; paste into Claude Code, Antigravity, Cursor, or Copilot
         </div>
         <CopyButton text={combined} label="Copy prompt + commands" />
       </div>
@@ -859,7 +859,7 @@ function EnvVarsBox({ env, note }) {
     return (
       <div className="mt-6 bg-teal-50 border border-teal-200 rounded-xl p-4">
         <div className="text-xs font-bold text-teal-700 uppercase tracking-wide mb-1">
-          &#128273; Keys, Vars &amp; URLs for this step
+          Keys, Vars &amp; URLs for this step
         </div>
         <p className="text-sm text-teal-800 italic">{note}</p>
       </div>
@@ -873,7 +873,7 @@ function EnvVarsBox({ env, note }) {
     <div className="mt-6 bg-teal-50 border border-teal-300 rounded-xl p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="text-xs font-bold text-teal-700 uppercase tracking-wide">
-          &#128273; Keys, Vars &amp; URLs for this step
+          Keys, Vars &amp; URLs for this step
         </div>
         <CopyButtonTeal text={asEnvFile} label="Copy as .env" />
       </div>
@@ -931,13 +931,17 @@ export default function Home() {
         className="fixed inset-y-0 left-0 z-40 w-72 bg-slate-900 px-6 pt-20 text-white shadow-xl"
       >
         <nav>
-          <a
-            href="#app-development"
-            onClick={() => setIsNavOpen(false)}
-            className="block rounded-lg px-4 py-3 font-semibold text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400"
+          <button
+            type="button"
+            onClick={() => {
+              setIsNavOpen(false);
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="block w-full rounded-lg px-4 py-3 text-left font-semibold text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400"
           >
             App Development
-          </a>
+          </button>
         </nav>
       </aside>
 
@@ -1046,7 +1050,7 @@ export default function Home() {
                   {sec.flash && (
                     <div className="mt-2 bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
                       <div className="text-[11px] font-semibold text-orange-600 mb-0.5">
-                        &#127869; Flash example
+                        Flash example
                       </div>
                       <div className="text-sm text-orange-900">{sec.flash}</div>
                     </div>
