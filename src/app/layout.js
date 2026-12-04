@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Flash - Food Delivery App Guide",
-  description: "Plan, build, test, and launch Flash, a food delivery app.",
+  title: "App Development and Deployment Guide",
+  description: "Plan, build, test, and launch your app.",
 };
 
 export default function RootLayout({ children }) {
